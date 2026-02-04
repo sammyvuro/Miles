@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>
+        Pastry & Birthday Cakes in Juba South Sudan | Nairobi Kenya – Miles Food Cakes
+    </title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Description -->
+    <meta name="description"
+          content="Miles Food Cakes offers delicious pastry cakes, birthday cakes, Valentine cakes, gift cakes and congratulation cakes in Juba, South Sudan and Nairobi, Kenya. Order fresh custom cakes today.">
+
+    <!-- SEO Keywords -->
+    <meta name="keywords"
+          content="pastry cake in Juba, birthday cakes Juba South Sudan, Valentine cakes Juba, gift cakes Juba, congratulation cakes Juba, pastry cakes Nairobi, birthday cakes Nairobi Kenya, custom cakes South Sudan, cakes in Kenya">
+
+    <!-- Author -->
+    <meta name="author" content="Miles Food Cakes">
+
+    <!-- Open Graph (for social sharing & Google visibility) -->
+    <meta property="og:title"
+          content="Pastry & Birthday Cakes in Juba South Sudan | Nairobi Kenya – Miles Food Cakes">
+    <meta property="og:description"
+          content="Order pastry cakes, birthday cakes, Valentine cakes, gift cakes and congratulation cakes in Juba South Sudan and Nairobi Kenya.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Search Engine Indexing -->
+    <meta name="robots" content="index, follow">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="image">
+        <img src="{% static 'images/logo.jpeg' %}" alt="Logo">
+        <p class="miles">Miles Food</p>
+    </div>
+    <div class="menu-toggle" aria-label="Toggle menu">☰</div>
+    <div class="nav-links">
+        <a href="#birthday">Birthday</a>
+        <a href="#valentine">Valentine</a>
+        <a href="#gift">Gift</a>
+        <a href="#congratulation">Congratulation</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- BANNER -->
+<div class="banner" style="background-image: url('{% static 'images/banner.jpg' %}'); background-size: cover; background-position: center;">
+    <div class="overlay">
+        <h1>Delicious Cakes for Every Moment 🎂</h1>
+        <p>Birthday • Valentine • Gifts • Celebrations</p>
+        <div class="video-wrapper">
+            <button class="nav-btn left" id="prevVideo" aria-label="Previous video">❮</button>
+            <!-- Added loop, muted, and playsinline for 2026 browser compatibility -->
+            <video id="bannerVideo" preload="auto" controls muted playsinline loop poster="{% static 'images/video1.jpg' %}"></video>
+            <button class="nav-btn right" id="nextVideo" aria-label="Next video">❯</button>
+        </div>
+    </div>
+</div>
+
+<!-- CAKE SECTIONS -->
+{% for section in cake_sections %}
+<section id="{{ section.anchor }}">
+    <h2 class="birthdiv">{{ section.title }}</h2>
+    <div class="cakes">
+        {% for cake in section.cakes %}
+        <div class="cake-card">
+            <a href="/cakes/{{ cake.id }}/" style="text-decoration: none; color: inherit; display: block;">
+                <picture>
+                    <img src="{{ cake.image.url }}" alt="{{ cake.name }}" loading="lazy" width="300" height="200">
+                </picture>
+                <h3>{{ cake.name }}</h3>
+                <p><strong>Flavour:</strong> {{ cake.get_flavour_display }}</p>
+                <p>{{ cake.description|truncatewords:15 }}</p>
+                <strong>${{ cake.price }}</strong>
+            </a>
+            <!-- Fixed data-message escaping for safer JS handling -->
+            <button class="whatsapp-btn" 
+                    data-phone="+254112868616" 
+                    data-message="Hello, I want to order {{ cake.name }}!">
+                Order on WhatsApp
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endfor %}
+
+
+<!-- ABOUT SECTION -->
+<!-- ABOUT US SECTION -->
+<section id="about" class="modern-card-section">
+    <h2 class="birthdiv">ABOUT US </h2>
+    <div class="card-container">
+        <!-- Image Box -->
+        <div class="card-image">
+            <img src="{{ about.image.url }}" alt="{{ about.title }}" loading="lazy">
+        </div>
+        <!-- Text Box -->
+        <div class="card-text">
+            <h2 class="section-title">About Our Story</h2>
+            <p class="body-text">{{ about.description }}</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section">
+    
+    <section id="contact" class="modern-card-section">
+        <h2 class="birthdiv">CONTACT US </h2>
+    {% for c in contacts %}
+    <div class="card-container reverse"> <!-- 'reverse' class flips image to the other side -->
+        <div class="card-image">
+            <img src="{{ c.image.url }}" alt="{{ c.firstname }}" loading="lazy">
+        </div>
+        <div class="card-text">
+            <h2 class="section-title">{{ c.firstname }} {{ c.lastname }}</h2>
+            <p class="role-text">{{ c.position }}</p>
+            <div class="contact-details">
+                <p><strong>Email:</strong> <a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+                <p><strong>Direct Line 1:</strong> <a href="tel:{{ c.phone }}">{{ c.phone }}</a></p>
+                <p><strong>Direct Line 2:</strong><a href="tel: +254112868616">+254112868616</a></p>
+                <p><strong>WhatsApp:</strong><a href="https://wa.me/254112868616">+254112868616</a></p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    </section>
+    <!-- Contact Form Integration -->
+<div class="form-container">
+    <h3 class="birthdiv">Send us a Message</h3>
+
+    <form id="contactForm">
+        {% csrf_token %}
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" rows="5" placeholder="How can we help you?" required></textarea>
+
+        <button type="submit" class="whatsapp-btn-submit">
+            Send via WhatsApp
+        </button>
+    </form>
+</div>
+
+</section>
+
+<footer>
+    <p>© 2026 Miles Food</p>
+    <a href="mailto:info@milesfood.com">Email</a>
+    <a href="https://wa.me/254112868616" target="_blank">WhatsApp</a>
+    <a href="https://www.tiktok.com" target="_blank">TikTok</a>
+    <a href="https://www.instagram.com/miiesfoodpalace?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/share/1CrzfSqR2v/" target="_blank">Facebook</a>
+    <a href="tel: +254112868616">Call</a>
+
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Menu Logic
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        menuToggle.innerHTML = navLinks.classList.contains('active') ? '&times;' : '☰';
+    });
+
+    // Video Carousel Fix
+    const videos = [
+        "{% static 'videos/video1.mp4' %}",
+        "{% static 'videos/video2.mp4' %}",
+        "{% static 'videos/video3.mp4' %}"
+    ];
+    let currentIndex = 0;
+    const videoElem = document.getElementById("bannerVideo");
+
+    function playVideo(index) {
+        currentIndex = (index + videos.length) % videos.length;
+        videoElem.src = videos[currentIndex];
+        // Browsers require a promise catch for play() to prevent console errors
+        videoElem.play().catch(error => console.log("Autoplay prevented:", error));
+    }
+
+    playVideo(currentIndex);
+    videoElem.addEventListener("ended", () => playVideo(currentIndex + 1));
+    document.getElementById("nextVideo").addEventListener("click", () => playVideo(currentIndex + 1));
+    document.getElementById("prevVideo").addEventListener("click", () => playVideo(currentIndex - 1));
+
+    // WhatsApp Form Integration
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        
+        const whatsappNumber = "254112868616";
+        const whatsappMessage = `Name: ${name}\nEmail: ${email}\nMessage: ${message}`;
+        window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+    });
+
+    // WhatsApp Cake Buttons
+    document.querySelectorAll('.whatsapp-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const phone = this.dataset.phone;
+            const msg = this.dataset.message;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        });
+    });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        if (!name || !email || !message) {
+            alert("Please fill in all fields");
+            return;
+        }
+
+        const whatsappNumber = "254112868616"; // NO +
+
+        const whatsappMessage =
+`📩 New Contact Message
+
+👤 Name: ${name}
+📧 Email: ${email}
+💬 Message:
+${message}`;
+
+        const url =
+            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+        window.open(url, "_blank");
+    });
+
+});
+</script>
+</body>
+</html>

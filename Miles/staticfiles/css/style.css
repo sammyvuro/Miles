@@ -1,0 +1,232 @@
+body { margin:0; font-family: Arial, sans-serif; scroll-behavior:smooth; }
+nav {
+    position:fixed; top:0; width:100%; background:#111;
+    padding:15px; z-index:1000;
+    display:flex;
+    justify-content: space-between;
+    
+}
+nav a { color:white; margin:0 12px; text-decoration:none; font-weight:bold; margin-right: 40px; }
+nav p { color:white; margin:0 12px; text-decoration:none; font-weight:bold; }
+.image{
+    display: flex;
+    justify-content: space-aroound;
+    align-items: center;
+}
+.image img{
+    width:40px;
+    border-radius:10%;
+    cursor: pointer;
+}
+
+.banner {
+    padding-top:80px;
+    height: 100vh;
+    background: url('/static/images/banner.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: pink;
+    text-align: center;
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4); /* dark overlay */
+}
+
+.overlay {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 900px;
+}
+
+.overlay video {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.video-wrapper {
+    position: relative;
+    margin-top: 20px;
+}
+
+.video-wrapper video {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    font-size: 32px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 5;
+}
+
+.nav-btn:hover {
+    background: rgba(0,0,0,0.8);
+}
+
+.nav-btn.left {
+    left: 10px;
+}
+
+.nav-btn.right {
+    right: 10px;
+}
+
+
+
+section {
+    padding: 90px 40px;
+}
+
+section > .cakes {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.cakes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+
+.cake-card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transform: translateY(-3px);
+    transition: all 0.3s ease;
+}
+
+.cake-card {
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:15px;
+    text-align:center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* ensures WhatsApp button stays below content */
+    height: 100%; /* important for grid alignment */
+}
+.whatsapp-btn {
+    display:inline-block;
+    margin-top:12px;
+    padding:10px 15px;
+    background:#25D366;
+    color:white;
+    font-weight:bold;
+    border-radius:5px;
+    text-decoration:none;
+}
+.whatsapp-btn:hover {
+    background:#1ebe5d;
+}
+
+
+.cake-card img {
+    width:100%; height:200px; object-fit:cover;
+}
+
+.contact-card {
+    display:flex; align-items:center; gap:15px;
+}
+
+.contact-card img {
+    width:100px; height:100px; border-radius:50%;
+    object-fit:cover;
+}
+
+footer {
+    background:#111; color:white; padding:30px; text-align:center;
+}
+footer a { color:white; margin:0 8px; }
+/* CONTACT FORM STYLING */
+#contactForm {
+    max-width: 600px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#contactForm h3 {
+    text-align: center;
+    font-size: 28px;
+    color: #c0392b; /* accent color */
+    margin-bottom: 10px;
+}
+
+#contactForm input,
+#contactForm textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+    border-color: #c0392b;
+    box-shadow: 0 0 5px rgba(192,57,43,0.5);
+    outline: none;
+}
+
+#contactForm textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+#contactForm button {
+    background: #25D366; /* WhatsApp green */
+    color: white;
+    font-weight: bold;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#contactForm button:hover {
+    background: #1ebe5d;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+    #contactForm {
+        padding: 30px 20px;
+    }
+        .cakes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+        .cakes {
+        grid-template-columns: 1fr;
+    }
+}
+
